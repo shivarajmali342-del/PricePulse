@@ -1,11 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="card">
-<h1>PricePulse</h1><p>AI-assisted product price estimation</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="card">
+<h1>PricePulse</h1>
+      <p>AI-assisted product price estimation</p>
 <form method="post">
-<label>Product cost (₹)</label><input name="cost" type="number" min="1" step="0.01" required>
-<label>Demand level (0–100)</label><input name="demand" type="number" min="0" max="100" required>
-<label>Available stock</label><input name="stock" type="number" min="0" required>
-<label>Seasonal demand?</label><select name="season"><option value="0">No</option><option value="1">Yes</option></select>
-<button>Estimate price</button></form>
-{% if result %}<div class="result">{% if result.price %}<h2>Suggested demo price: ₹{{ result.price }}</h2>{% else %}<p>{{ result.error }}</p>{% endif %}</div>{% endif %}
+<label>Product cost (₹)</label>
+  <input name="cost" type="number" min="1" step="0.01" required>
+<label>Demand level (0–100)</label>
+  <input name="demand" type="number" min="0" max="100" required>
+<label>Available stock</label>
+  <input name="stock" type="number" min="0" required>
+<label>Seasonal demand?</label>
+  <select name="season">
+    <option value="0">No</option>
+    <option value="1">Yes</option>
+  </select>
+<button>Estimate price</button>
+</form>
+{% if result %}
+      <div class="result">{% if result.price %}
+        <h2>Suggested demo price: ₹{{ result.price }}</h2>
+        {% else %}
+        <p>{{ result.error }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
 <p class="note">Validation MAE on generated data: ₹{{ mae }}. This is a classroom simulation, not a real pricing recommendation.</p>
-</main></body></html>
+</main>
+  </body>
+</html>
